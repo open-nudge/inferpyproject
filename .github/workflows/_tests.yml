@@ -66,7 +66,7 @@ jobs:
       contents: "read"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_run.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_run.yml@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
     with:
       # enq: long line more readable than splitting within command
       # yamllint disable rule:line-length
@@ -102,7 +102,7 @@ jobs:
       contents: "read"
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_run.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_run.yml@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
     with:
       # enq: long line more readable than splitting within command
       # yamllint disable rule:line-length

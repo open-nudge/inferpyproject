@@ -195,15 +195,15 @@ jobs:
       - name: "Setup reproducibility"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/reproducibility-setup"
+        uses: "open-nudge/opentemplate/.github/actions/reproducibility-setup@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
       - name: "Setup git credentials"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/git-setup"
+        uses: "open-nudge/opentemplate/.github/actions/git-setup@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
       - name: "Setup uv"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/uv-setup"
+        uses: "open-nudge/opentemplate/.github/actions/uv-setup@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           group: "${{ inputs.group }}"
           core: "${{ inputs.core }}"

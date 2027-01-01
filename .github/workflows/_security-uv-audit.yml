@@ -78,7 +78,7 @@ jobs:
       - name: "Setup uv"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/setup-release"
+        uses: "open-nudge/opentemplate/.github/actions/setup-release@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           group: "dev-bootstrap"
       # Ignores are read from [tool.uv.audit] of the source project
@@ -93,7 +93,7 @@ jobs:
           !cancelled()
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/sarif-upload"
+        uses: "open-nudge/opentemplate/.github/actions/sarif-upload@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           name: "${{ inputs.name }}"
           file: "${{ env.FILE }}"

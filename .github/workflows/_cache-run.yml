@@ -105,7 +105,7 @@ jobs:
       - name: "Setup uv and cache"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/uv-setup"
+        uses: "open-nudge/opentemplate/.github/actions/uv-setup@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           group: "${{ inputs.group }}"
           core: "${{ inputs.core }}"

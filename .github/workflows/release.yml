@@ -36,7 +36,7 @@ jobs:
       pull-requests: "read" # Needed to read PR metadata during changelog gen
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_release.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_release.yml@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
 
   release-draft:
     name: "Release Draft"
@@ -84,7 +84,7 @@ jobs:
       - name: "Verify release draft"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/digests-verify"
+        uses: "open-nudge/opentemplate/.github/actions/digests-verify@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           directory: "${{ runner.temp }}/draft"
           digests: "${{ needs.release.outputs.draft-digests }}"
@@ -164,7 +164,7 @@ jobs:
       - name: "Get distributions"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/dist-download"
+        uses: "open-nudge/opentemplate/.github/actions/dist-download@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           digests: "${{ needs.release.outputs.digests }}"
       # twine uploads dist/<file>.<type>.attestation with <file> (PEP 740),
@@ -174,7 +174,7 @@ jobs:
           ! github.event.repository.private
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/pypi-provenance"
+        uses: "open-nudge/opentemplate/.github/actions/pypi-provenance@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           bundle: "${{ needs.release.outputs.wheel-provenance }}"
       - name: "Add source distribution build provenance"
@@ -182,7 +182,7 @@ jobs:
           ! github.event.repository.private
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/pypi-provenance"
+        uses: "open-nudge/opentemplate/.github/actions/pypi-provenance@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           bundle: "${{ needs.release.outputs.sdist-provenance }}"
       # PyPI already has this version if no commit changed the package
@@ -259,7 +259,7 @@ jobs:
         # so we compare the digests here
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/digests-verify"
+        uses: "open-nudge/opentemplate/.github/actions/digests-verify@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           directory: "${{ runner.temp }}/docs"
           digests: "${{ needs.release.outputs.docs-digests }}"
@@ -267,14 +267,14 @@ jobs:
       - name: "Update documentation"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/pages-update"
+        uses: "open-nudge/opentemplate/.github/actions/pages-update@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           archive: "${{ runner.temp }}/docs/site-${{ github.sha }}.tar"
           version: "${{ needs.release.outputs.version }}"
       - name: "Setup git"
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/git-setup"
+        uses: "open-nudge/opentemplate/.github/actions/git-setup@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
       - name: "Commit documentation"
         # enq: shell indentation is more readable
         # yamllint disable rule:indentation

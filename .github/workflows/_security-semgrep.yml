@@ -107,7 +107,7 @@ jobs:
           !cancelled()
         # enq: globalize.sh expands this to repository path and commit SHA
         # yamllint disable-line rule:line-length
-        uses: "$/.github/actions/sarif-upload"
+        uses: "open-nudge/opentemplate/.github/actions/sarif-upload@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
         with:
           name: "${{ inputs.name }}"
           file: "${{ env.FILE }}"

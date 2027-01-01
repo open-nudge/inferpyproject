@@ -33,5 +33,5 @@ jobs:
       pull-requests: "write" # Needed to create pull request with update
     # enq: globalize.sh expands this to repository path and commit SHA
     # yamllint disable-line rule:line-length
-    uses: "$/.github/workflows/_prek.yml"
+    uses: "open-nudge/opentemplate/.github/workflows/_prek.yml@553ec3a155ff48bb257e40b41f6005b251f0b16f" # v1.2.5
 ...
