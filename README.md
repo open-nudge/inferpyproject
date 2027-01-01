@@ -143,6 +143,8 @@ Issues = "https://example.com/support"
 
 For a package with `py.typed` and an `origin` remote, the result is:
 
+<!-- enq: rows of the table cannot be split to fit the line limit -->
+
 <!-- pyml disable-num-lines 6 line-length-->
 
 | Field         | Static                          | Inferred                                                         | Result                               |
@@ -192,6 +194,8 @@ classifier_excludes = ['Development Status']
 # Leave out the link to the issues
 url_excludes = ['Issues']
 ```
+
+<!-- enq: rows of the table cannot be split to fit the line limit -->
 
 <!-- pyml disable-num-lines 8 line-length-->
 
