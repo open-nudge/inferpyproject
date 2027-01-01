@@ -7,15 +7,15 @@
 # enq: automatically generated description might be too long for yamllint
 # yamllint disable rule:line-length
 site_name: >-
-  opentemplate
+  inferpyproject
 site_description: >-
-  All-in-one Python template. One click. Everything included.
+  Infer pyproject.toml metadata (authors, classifiers, etc.) whenever possible.
 site_url: >-
-  https://open-nudge.github.io/opentemplate/
+  https://open-nudge.github.io/inferpyproject/
 repo_url: >-
-  https://github.com/open-nudge/opentemplate
+  https://github.com/open-nudge/inferpyproject
 repo_name: >-
-  open-nudge/opentemplate
+  open-nudge/inferpyproject
 # yamllint enable rule:line-length
 
 exclude_docs: |
