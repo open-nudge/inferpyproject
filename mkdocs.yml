@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2025-2027 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -9,7 +9,7 @@
 site_name: >-
   inferpyproject
 site_description: >-
-  Infer pyproject.toml metadata (authors, classifiers, etc.) whenever possible.
+  Infer pyproject.toml metadata (authors, classifiers, and more) from files and git.
 site_url: >-
   https://open-nudge.github.io/inferpyproject/
 repo_url: >-

@@ -1,6 +1,6 @@
 {
   "description_good_status": "Met",
-  "description_good_justification": "The README (https://github.com/open-nudge/inferpyproject) states what the project does: Infer pyproject.toml metadata (authors, classifiers, etc.) whenever possible.",
+  "description_good_justification": "The README (https://github.com/open-nudge/inferpyproject) states what the project does: Infer pyproject.toml metadata (authors, classifiers, and more) from files and git.",
   "interact_status": "Met",
   "interact_justification": "README and documentation (https://open-nudge.github.io/inferpyproject) explain how to obtain the package, give feedback (GitHub Issues, Discussions) and contribute (https://github.com/open-nudge/inferpyproject/blob/main/CONTRIBUTING.md).",
   "contribution_status": "Met",

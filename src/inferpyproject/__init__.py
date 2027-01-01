@@ -1,9 +1,12 @@
-# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2025-2027 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
 
-"""Official documentation."""
+"""Infer pyproject.toml metadata from files and git.
+
+This covers authors, classifiers, and more.
+"""
 
 from __future__ import annotations
 
