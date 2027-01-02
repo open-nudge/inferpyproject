@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+SPDX-FileCopyrightText: © 2025-2027 open-nudge <https://github.com/open-nudge>
 SPDX-FileContributor: szymonmaszke <github@maszke.co>
 
 SPDX-License-Identifier: Apache-2.0
@@ -56,11 +56,12 @@ Source: https://tag-security.cncf.io/community/assessments/guide/self-assessment
 
 ## Overview
 
-Infer pyproject.toml metadata (authors, classifiers, etc.) whenever possible.
+Infer pyproject.toml metadata (authors, classifiers, and more) from files and git.
 
 ### Background
 
-TBD
+The package runs during builds of other projects as a Hatchling plugin. It reads
+files and the Git history of the project and turns them into package metadata.
 
 ### Actors
 
@@ -74,11 +75,13 @@ TBD
 
 ### Goals
 
-TBD
+- Builds use no network and never import or run code of the project
+- The plugin starts no other programs and reads the Git history in Python
 
 ### Non-goals
 
-TBD
+- Verifying authors, as everyone can commit with any name and email
+- Hiding emails, as those of the commits become public in the package
 
 ## Self-assessment use
 
@@ -149,7 +152,8 @@ file.
 
 ### Incident response
 
-TBD
+The project has no separate incident response process. Report incidents as
+described in [`SECURITY.md`](https://github.com/open-nudge/inferpyproject/blob/main/SECURITY.md).
 
 ## Appendix
 

@@ -6,7 +6,7 @@
 ---
 cff-version: "1.2.0"
 abstract: >-
-  Infer pyproject.toml metadata (authors, classifiers, etc.) whenever possible.
+  Infer pyproject.toml metadata (authors, classifiers, and more) from files and git.
 message: "If you use this software, please cite it as below."
 authors:
   - family-names: "open-nudge"

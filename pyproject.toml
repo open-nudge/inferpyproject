@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: © 2025, 2026 open-nudge <https://github.com/open-nudge>
+# SPDX-FileCopyrightText: © 2025-2027 open-nudge <https://github.com/open-nudge>
 # SPDX-FileContributor: szymonmaszke <github@maszke.co>
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -15,7 +15,7 @@ requires = [
 [project]
 name = "inferpyproject"
 
-description = "Infer pyproject.toml metadata (authors, classifiers, etc.) whenever possible."
+description = "Infer pyproject.toml metadata (authors, classifiers, and more) from files and git."
 readme = "README.md"
 
 license = "Apache-2.0"
@@ -41,6 +41,7 @@ requires-python = ">=3.13"
 # Full list of classifiers: https://pypi.org/classifiers/
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
+  "Framework :: Hatch",
   "Intended Audience :: Developers",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
@@ -63,8 +64,17 @@ classifiers = [
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
-dependencies = []
+dependencies = [
+  "dulwich>=1.2.22",
+  # First with import-names
+  "hatchling>=1.30",
+  "loadfig>=0.1.1",
+  "packaging>=24",
+  "ruamel-yaml>=0.19.1",
+]
 dynamic = [ "version" ]
+
+entry-points.hatch.inferpyproject = "inferpyproject._hook"
 
 urls.Changelog = "https://github.com/open-nudge/inferpyproject/blob/main/CHANGELOG.md"
 urls.Documentation = "https://open-nudge.github.io/inferpyproject"
@@ -90,6 +100,8 @@ dev-tests = [
   "pytest-randomly>=3",
   "pytest-socket>=0.7",
   "pytest-timeout>=2",
+  # Writes pyproject.toml of the tested projects
+  "tomli-w>=1.2.0",
 ]
 
 dev-docs = [
@@ -310,6 +322,9 @@ cache-keys = [
 ignore = []
 # Advisories without a fix, reported again once a fix is released
 ignore-until-fixed = [
+  # bleach (mkdocs-jupyter -> nbconvert), only linkify(parse_email=True) is
+  # affected, nbconvert calls only clean()
+  "GHSA-g75f-g53v-794x",
   # pillow: crash in ImageMath, unused by the docs (mkdocs-social)
   "GHSA-rr9w-vmjp-9cg9",
 ]
@@ -534,6 +549,7 @@ testpaths = [
 ]
 norecursedirs = [
   ".git",
+  ".hypothesis",
   ".pytest_cache",
   ".venv",
   ".venvs",
